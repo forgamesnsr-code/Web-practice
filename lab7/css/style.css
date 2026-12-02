@@ -1,3 +1,4 @@
+/* Дизайн-токены */
 :root {
     --primary: #20ad5a;
     --primary-dark: #128847;
@@ -9,6 +10,7 @@
     --shadow: 0 10px 30px rgba(20, 45, 35, 0.07);
 }
 
+/* Базовые стили */
 * {
     margin: 0;
     padding: 0;
@@ -42,8 +44,32 @@ button {
     margin: 0 auto;
 }
 
-/* Шапка */
+h1,
+h2,
+h3 {
+    color: var(--dark);
+    line-height: 1.25;
+    letter-spacing: -0.5px;
+}
 
+h1 { font-size: 23px; }
+h2 { font-size: 21px; }
+h3 { font-size: 15px; }
+
+.muted {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.eyebrow {
+    margin-bottom: 7px;
+    color: var(--primary-dark);
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.2px;
+}
+
+/* Шапка */
 .site-header {
     position: sticky;
     top: 0;
@@ -83,6 +109,7 @@ button {
     color: white;
     background: var(--primary);
     font-size: 22px;
+    font-weight: 800;
 }
 
 .main-nav {
@@ -127,6 +154,10 @@ button {
     transition: 0.2s;
 }
 
+.view-button:hover {
+    color: var(--primary-dark);
+}
+
 .view-button.active {
     color: white;
     background: var(--primary);
@@ -157,8 +188,7 @@ button {
     font-size: 12px;
 }
 
-/* Основная сетка Dashboard */
-
+/* Dashboard: CSS Grid Areas */
 .dashboard {
     margin-top: 35px;
     margin-bottom: 45px;
@@ -172,7 +202,6 @@ button {
 }
 
 /* Общие элементы */
-
 .card {
     padding: 23px;
     border: 1px solid var(--border);
@@ -185,39 +214,6 @@ button {
 .card:hover {
     transform: translateY(-3px);
     box-shadow: 0 15px 32px rgba(20, 45, 35, 0.1);
-}
-
-h1,
-h2,
-h3 {
-    color: var(--dark);
-    line-height: 1.25;
-    letter-spacing: -0.5px;
-}
-
-h1 {
-    font-size: 23px;
-}
-
-h2 {
-    font-size: 21px;
-}
-
-h3 {
-    font-size: 15px;
-}
-
-.eyebrow {
-    margin-bottom: 7px;
-    color: var(--primary-dark);
-    font-size: 10px;
-    font-weight: 800;
-    letter-spacing: 1.2px;
-}
-
-.muted {
-    color: var(--muted);
-    font-size: 12px;
 }
 
 .section-heading {
@@ -243,7 +239,6 @@ h3 {
 }
 
 /* Профиль */
-
 .profile {
     grid-area: profile;
     background: linear-gradient(145deg, #ffffff, #eaf7ee);
@@ -321,17 +316,11 @@ h3 {
 }
 
 @keyframes progress {
-    from {
-        width: 0;
-    }
-
-    to {
-        width: 75%;
-    }
+    from { width: 0; }
+    to { width: 75%; }
 }
 
 /* Статистика */
-
 .statistics {
     grid-area: statistics;
 }
@@ -358,24 +347,15 @@ h3 {
     height: 45px;
     flex-shrink: 0;
     border-radius: 13px;
-    font-size: 21px;
+    font-size: 18px;
+    font-weight: 800;
+    color: var(--primary-dark);
 }
 
-.green {
-    background: #e4f5e9;
-}
-
-.orange {
-    background: #fff0df;
-}
-
-.blue {
-    background: #e5f1ff;
-}
-
-.purple {
-    background: #f0eaff;
-}
+.green { background: #e4f5e9; }
+.orange { background: #fff0df; }
+.blue { background: #e5f1ff; }
+.purple { background: #f0eaff; }
 
 .stat-info {
     min-width: 0;
@@ -400,7 +380,6 @@ h3 {
 }
 
 /* Текущая тренировка */
-
 .training {
     grid-area: training;
 }
@@ -410,19 +389,24 @@ h3 {
     display: flex;
     justify-content: center;
     align-items: center;
-    height: 135px;
+    height: 190px;
     margin-bottom: 18px;
     overflow: hidden;
     border-radius: 13px;
-    background: linear-gradient(135deg, #dff3e5, #b8e4c6);
+    background: #e8f6ec;
 }
 
-.training-emoji {
-    font-size: 58px;
+.training-photo {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 38%;
 }
 
 .training-level {
     position: absolute;
+    z-index: 1;
     top: 10px;
     right: 10px;
     padding: 5px 10px;
@@ -507,7 +491,6 @@ h3 {
 }
 
 /* Расписание */
-
 .schedule {
     grid-area: schedule;
 }
@@ -567,12 +550,16 @@ h3 {
     font-size: 11px;
 }
 
-.schedule-icon {
-    font-size: 22px;
+.schedule-photo {
+    width: 58px;
+    height: 58px;
+    flex: 0 0 58px;
+    object-fit: cover;
+    border-radius: 12px;
+    box-shadow: 0 3px 10px rgba(20, 45, 35, 0.10);
 }
 
 /* Рекомендации */
-
 .recommendations {
     grid-area: recommendations;
 }
@@ -590,16 +577,13 @@ h3 {
     padding: 18px;
 }
 
-.recommendation-icon {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 42px;
-    height: 42px;
-    flex-shrink: 0;
-    border-radius: 12px;
-    background: #e8f6ec;
-    font-size: 22px;
+.recommendation-image {
+    display: block;
+    width: 76px;
+    height: 76px;
+    flex: 0 0 76px;
+    object-fit: cover;
+    border-radius: 13px;
 }
 
 .recommendation h3 {
@@ -612,7 +596,6 @@ h3 {
 }
 
 /* Подвал */
-
 .site-footer {
     padding: 23px 0;
     border-top: 1px solid var(--border);
@@ -648,8 +631,11 @@ h3 {
 }
 
 /* Автоматическая мобильная версия */
-
 @media (max-width: 768px) {
+    html {
+        scroll-padding-top: 140px;
+    }
+
     body:not(.is-desktop) .header-inner {
         flex-wrap: wrap;
         padding-top: 12px;
@@ -686,7 +672,6 @@ h3 {
 }
 
 /* Ручной мобильный режим */
-
 body.is-mobile .header-inner {
     flex-wrap: wrap;
     padding-top: 12px;
@@ -721,26 +706,11 @@ body.is-mobile .recommendation-grid {
     grid-template-columns: 1fr;
 }
 
-/* Ручной компьютерный режим */
-
-body.is-desktop .dashboard {
-    grid-template-columns: minmax(260px, 0.9fr) minmax(0, 1.6fr);
-    grid-template-areas:
-        "profile statistics"
-        "training schedule"
-        "recommendations recommendations";
-}
-
-body.is-desktop .recommendation-grid {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-}
-
-body.is-desktop .header-inner {
-    flex-wrap: nowrap;
+body.is-mobile .stats-grid {
+    grid-template-columns: 1fr;
 }
 
 /* Узкие телефоны */
-
 @media (max-width: 480px) {
     .container {
         width: calc(100% - 28px);
@@ -776,12 +746,18 @@ body.is-desktop .header-inner {
         grid-template-columns: 1fr;
     }
 
-    body.is-mobile .stats-grid {
-        grid-template-columns: 1fr;
-    }
-
     .stat-card {
         padding: 14px;
+    }
+
+    .training-picture {
+        height: 165px;
+    }
+
+    .recommendation-image {
+        width: 66px;
+        height: 66px;
+        flex-basis: 66px;
     }
 
     .footer-inner {
@@ -790,66 +766,7 @@ body.is-desktop .header-inner {
     }
 }
 
-/* Уменьшение анимации по настройкам устройства */
-
-@media (prefers-reduced-motion: reduce) {
-    *,
-    *::before,
-    *::after {
-        scroll-behavior: auto !important;
-        animation-duration: 0.01ms !important;
-        transition-duration: 0.01ms !important;
-    }
-}
-
-
-/* Фотографии проекта FitWay */
-.training-picture {
-    height: 190px;
-    background: #e8f6ec;
-}
-
-.training-photo {
-    display: block;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    object-position: center 38%;
-}
-
-.training-level {
-    z-index: 1;
-}
-
-.schedule-photo {
-    width: 58px;
-    height: 58px;
-    flex: 0 0 58px;
-    object-fit: cover;
-    border-radius: 12px;
-    box-shadow: 0 3px 10px rgba(20, 45, 35, 0.10);
-}
-
-.recommendation-image {
-    display: block;
-    width: 76px;
-    height: 76px;
-    flex: 0 0 76px;
-    object-fit: cover;
-    border-radius: 13px;
-}
-
-@media (max-width: 480px) {
-    .training-picture { height: 165px; }
-    .recommendation-image {
-        width: 66px;
-        height: 66px;
-        flex-basis: 66px;
-    }
-}
-
-
-/* Принудительный Desktop на узком экране: сохраняем ширину макета для проверки. */
+/* Принудительный Desktop на узком экране */
 @media (max-width: 768px) {
     body.is-desktop {
         overflow-x: auto;
@@ -860,5 +777,16 @@ body.is-desktop .header-inner {
         max-width: none;
         margin-left: 16px;
         margin-right: 16px;
+    }
+}
+
+/* Уменьшение анимации */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
     }
 }

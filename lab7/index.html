@@ -14,11 +14,12 @@
 </head>
 <body>
 
+    <!-- Шапка: логотип, навигация, переключатель вида, профиль -->
     <header class="site-header">
         <div class="container header-inner">
 
             <a href="#home" class="logo">
-                <span class="logo-mark">↗</span>
+                <span class="logo-mark" aria-hidden="true">F</span>
                 <span>Fit<span>Way</span></span>
             </a>
 
@@ -31,14 +32,15 @@
             </nav>
 
             <div class="header-right">
-                <div class="view-switch">
+                <!-- Ручное переключение Auto / Desktop / Mobile -->
+                <div class="view-switch" role="group" aria-label="Переключение представления">
                     <button type="button" class="view-button active" data-view="auto" aria-pressed="true">Auto</button>
                     <button type="button" class="view-button" data-view="desktop" aria-pressed="false">Desktop</button>
                     <button type="button" class="view-button" data-view="mobile" aria-pressed="false">Mobile</button>
                 </div>
 
-                <div class="user-mini">
-                    <div class="mini-avatar">АК</div>
+                <div class="user-mini" aria-label="Профиль пользователя">
+                    <div class="mini-avatar" aria-hidden="true">АК</div>
                     <span>Алексей</span>
                 </div>
             </div>
@@ -46,16 +48,17 @@
         </div>
     </header>
 
+    <!-- Dashboard: Grid Areas (profile / statistics / training / schedule / recommendations) -->
     <main class="container dashboard" id="home">
 
-        <!-- Профиль пользователя -->
-        <section class="profile card" id="profile">
+        <!-- Профиль: аватар, имя, цель, прогресс -->
+        <section class="profile card" id="profile" aria-labelledby="profile-title">
             <div class="profile-top">
-                <div class="avatar">АК</div>
+                <div class="avatar" aria-hidden="true">АК</div>
 
                 <div class="profile-name">
                     <p class="eyebrow">ЛИЧНЫЙ КАБИНЕТ</p>
-                    <h1>Привет, Алексей!</h1>
+                    <h1 id="profile-title">Привет, Алексей!</h1>
                     <p class="muted">Продолжай двигаться к своей цели</p>
                 </div>
             </div>
@@ -72,19 +75,19 @@
                 </div>
             </div>
 
-            <div class="progress-line">
+            <div class="progress-line" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="75" aria-label="Прогресс к цели">
                 <span></span>
             </div>
 
             <p class="profile-caption">Ты уже выполнил 15 из 20 тренировок. Отличная работа!</p>
         </section>
 
-        <!-- Статистика -->
-        <section class="statistics" id="statistics">
+        <!-- Статистика: 4 карточки, Flexbox внутри, Grid-сетка снаружи -->
+        <section class="statistics" id="statistics" aria-labelledby="stats-title">
             <div class="section-heading">
                 <div>
                     <p class="eyebrow">ТВОИ РЕЗУЛЬТАТЫ</p>
-                    <h2>Статистика</h2>
+                    <h2 id="stats-title">Статистика</h2>
                 </div>
                 <span class="period">За неделю</span>
             </div>
@@ -92,7 +95,7 @@
             <div class="stats-grid">
 
                 <article class="stat-card card">
-                    <div class="stat-icon green">🏋️</div>
+                    <div class="stat-icon green" aria-hidden="true">Т</div>
                     <div class="stat-info">
                         <p>Тренировки</p>
                         <strong>12</strong>
@@ -101,7 +104,7 @@
                 </article>
 
                 <article class="stat-card card">
-                    <div class="stat-icon orange">🔥</div>
+                    <div class="stat-icon orange" aria-hidden="true">К</div>
                     <div class="stat-info">
                         <p>Калории</p>
                         <strong>4 250</strong>
@@ -110,7 +113,7 @@
                 </article>
 
                 <article class="stat-card card">
-                    <div class="stat-icon blue">👟</div>
+                    <div class="stat-icon blue" aria-hidden="true">А</div>
                     <div class="stat-info">
                         <p>Активность</p>
                         <strong>38 500</strong>
@@ -119,7 +122,7 @@
                 </article>
 
                 <article class="stat-card card">
-                    <div class="stat-icon purple">🎯</div>
+                    <div class="stat-icon purple" aria-hidden="true">П</div>
                     <div class="stat-info">
                         <p>Прогресс</p>
                         <strong>75%</strong>
@@ -130,12 +133,12 @@
             </div>
         </section>
 
-        <!-- Текущая тренировка -->
-        <section class="training card" id="training">
+        <!-- Текущая тренировка: картинка, название, параметры, кнопка -->
+        <section class="training card" id="training" aria-labelledby="training-title">
             <div class="section-heading">
                 <div>
                     <p class="eyebrow">ВРЕМЯ ДЛЯ ДВИЖЕНИЯ</p>
-                    <h2>Текущая тренировка</h2>
+                    <h2 id="training-title">Текущая тренировка</h2>
                 </div>
                 <span class="tag">Сегодня</span>
             </div>
@@ -172,16 +175,16 @@
             </div>
 
             <button type="button" class="button start-button" id="start-button" aria-pressed="false">
-                Начать тренировку <span>→</span>
+                Начать тренировку <span aria-hidden="true">→</span>
             </button>
         </section>
 
-        <!-- Расписание -->
-        <section class="schedule card" id="schedule">
+        <!-- Расписание: список на неделю -->
+        <section class="schedule card" id="schedule" aria-labelledby="schedule-title">
             <div class="section-heading">
                 <div>
                     <p class="eyebrow">ТВОИ ПЛАНЫ</p>
-                    <h2>Расписание</h2>
+                    <h2 id="schedule-title">Расписание</h2>
                 </div>
                 <span class="period">На неделю</span>
             </div>
@@ -247,12 +250,12 @@
             </div>
         </section>
 
-        <!-- Рекомендации -->
-        <section class="recommendations" id="recommendations">
+        <!-- Рекомендации: 3 карточки -->
+        <section class="recommendations" id="recommendations" aria-labelledby="recommendations-title">
             <div class="section-heading">
                 <div>
                     <p class="eyebrow">ПОЛЕЗНЫЕ СОВЕТЫ</p>
-                    <h2>Рекомендации</h2>
+                    <h2 id="recommendations-title">Рекомендации</h2>
                 </div>
             </div>
 
@@ -287,10 +290,11 @@
 
     </main>
 
+    <!-- Подвал -->
     <footer class="site-footer">
         <div class="container footer-inner">
             <a href="#home" class="logo footer-logo">
-                <span class="logo-mark">↗</span>
+                <span class="logo-mark" aria-hidden="true">F</span>
                 <span>Fit<span>Way</span></span>
             </a>
 

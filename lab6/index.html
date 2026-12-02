@@ -16,8 +16,8 @@
 		<!-- Шапка -->
 		<header class="topbar">
 			<a class="brand" href="#player" aria-label="AMP — на главную">
-				<span class="brand__mark">S</span>
-				<span>AMP<span class="brand__dot">.</span></span>
+				<span class="brand__mark" aria-hidden="true">S</span>
+				<span>AMP<span class="brand__dot" aria-hidden="true">.</span></span>
 			</a>
 
 			<nav class="main-nav" aria-label="Основная навигация">
@@ -26,23 +26,23 @@
 				<a class="main-nav__link" href="#about">О проекте</a>
 			</nav>
 
-			<div class="profile">
-				<span class="profile__status"></span>
+			<div class="profile" aria-label="Гостевой профиль">
+				<span class="profile__status" aria-hidden="true"></span>
 				<span>Гость</span>
-				<span class="profile__avatar">Г</span>
+				<span class="profile__avatar" aria-hidden="true">Г</span>
 			</div>
 		</header>
 
-		<main id="player">
+		<main id="player" aria-label="Музыкальный плеер">
 
 			<!-- Приветствие -->
-			<section class="welcome">
+			<section class="welcome" aria-labelledby="welcome-title">
 				<div>
-					<p class="eyebrow"><span class="eyebrow__line"></span> YOUR DAILY SOUNDTRACK</p>
-					<h1>Почувствуй <span>ритм.</span></h1>
+					<p class="eyebrow"><span class="eyebrow__line" aria-hidden="true"></span> YOUR DAILY SOUNDTRACK</p>
+					<h1 id="welcome-title">Почувствуй <span>ритм.</span></h1>
 					<p class="welcome__text">Музыка, которая задаёт настроение твоему дню.</p>
 				</div>
-				<div class="live-pill"><span></span> SOUND EXPERIENCE</div>
+				<div class="live-pill"><span aria-hidden="true"></span> SOUND EXPERIENCE</div>
 			</section>
 
 			<!-- Плеер и плейлист -->
@@ -55,11 +55,11 @@
 							<p class="eyebrow">СЕЙЧАС ИГРАЕТ</p>
 							<h2 id="now-title">Твой трек</h2>
 						</div>
-						<button class="icon-button favorite" type="button" aria-label="В избранное" aria-pressed="false">♡</button>
+						<button class="icon-button favorite" type="button" aria-label="Добавить в избранное" aria-pressed="false" title="В избранное">♡</button>
 					</div>
 
 					<div class="cover-wrap">
-						<img class="cover" src="images/album-cover.png" alt="Обложка альбома">
+						<img class="cover" src="images/album-cover.png" alt="Обложка альбома Midnight Pulse">
 						<span class="cover-tag">AMP EDITION</span>
 					</div>
 
@@ -68,11 +68,14 @@
 							<h3 id="track-name">Midnight Pulse</h3>
 							<p id="artist-name">Nova Lights</p>
 						</div>
-						<span class="track-quality">HQ</span>
+						<span class="track-quality" aria-label="Высокое качество звука">HQ</span>
 					</div>
 
 					<div class="progress-area">
-						<div class="progress" role="progressbar" aria-label="Позиция воспроизведения" aria-valuemin="0" aria-valuemax="100" aria-valuenow="38">
+						<div class="progress" role="progressbar"
+						     aria-label="Позиция воспроизведения"
+						     aria-valuemin="0" aria-valuemax="100" aria-valuenow="38"
+						     aria-valuetext="1:24 из 3:42">
 							<span class="progress__fill"></span>
 							<span class="progress__knob"></span>
 						</div>
@@ -80,89 +83,89 @@
 					</div>
 
 					<div class="player-controls">
-						<button class="control-button control-button--small" type="button" aria-label="Перемешать">⤨</button>
-						<button class="control-button" type="button" aria-label="Предыдущий">◀|</button>
-						<button class="play-button" type="button" aria-label="Воспроизвести" aria-pressed="false">
-							<span class="play-symbol">▶</span>
+						<button class="control-button control-button--small" type="button" aria-label="Перемешать" title="Перемешать">⤨</button>
+						<button class="control-button" type="button" aria-label="Предыдущий трек" title="Предыдущий">◀|</button>
+						<button class="play-button" type="button" aria-label="Воспроизвести" aria-pressed="false" title="Воспроизвести">
+							<span class="play-symbol" aria-hidden="true">▶</span>
 						</button>
-						<button class="control-button" type="button" aria-label="Следующий">|▶</button>
-						<button class="control-button control-button--small" type="button" aria-label="Повтор">↻</button>
+						<button class="control-button" type="button" aria-label="Следующий трек" title="Следующий">|▶</button>
+						<button class="control-button control-button--small" type="button" aria-label="Повтор" title="Повтор">↻</button>
 					</div>
 
-					<div class="volume-row">
-						<span>♫</span>
-						<div class="volume-track"><span></span></div>
+					<div class="volume-row" aria-label="Громкость 80 процентов">
+						<span aria-hidden="true">♫</span>
+						<div class="volume-track" aria-hidden="true"><span></span></div>
 						<span class="volume-value">80%</span>
 					</div>
 				</section>
 
 				<!-- Боковая панель -->
-				<aside class="side-column">
+				<aside class="side-column" aria-label="Дополнительная информация">
 
 					<!-- Следующие треки -->
-					<section class="playlist panel" id="tracks">
+					<section class="playlist panel" id="tracks" aria-labelledby="tracks-title">
 						<div class="section-heading section-heading--compact">
 							<div>
 								<p class="eyebrow">ПОДБОРКА</p>
-								<h2>Следующие треки</h2>
+								<h2 id="tracks-title">Следующие треки</h2>
 							</div>
-							<a class="text-link" href="#tracks">Все <span>↗</span></a>
+							<a class="text-link" href="#tracks">Все <span aria-hidden="true">↗</span></a>
 						</div>
 
 						<div class="track-list">
-							<button class="track-item track-item--active" type="button" aria-current="true">
-								<span class="track-number track-number--playing">♫</span>
+							<button class="track-item track-item--active" type="button" aria-pressed="true" aria-label="Сейчас играет: Midnight Pulse, Nova Lights, 3 минуты 42 секунды">
+								<span class="track-number track-number--playing" aria-hidden="true">♫</span>
 								<span class="track-item__text"><strong>Midnight Pulse</strong><small>Nova Lights</small></span>
 								<span class="track-duration">3:42</span>
 							</button>
-							<button class="track-item" type="button">
-								<span class="track-number">02</span>
+							<button class="track-item" type="button" aria-pressed="false" aria-label="Afterglow, The Satellites, 4 минуты 8 секунд">
+								<span class="track-number" aria-hidden="true">02</span>
 								<span class="track-item__text"><strong>Afterglow</strong><small>The Satellites</small></span>
 								<span class="track-duration">4:08</span>
 							</button>
-							<button class="track-item" type="button">
-								<span class="track-number">03</span>
+							<button class="track-item" type="button" aria-pressed="false" aria-label="Blue Horizon, Mira Sol, 3 минуты 16 секунд">
+								<span class="track-number" aria-hidden="true">03</span>
 								<span class="track-item__text"><strong>Blue Horizon</strong><small>Mira Sol</small></span>
 								<span class="track-duration">3:16</span>
 							</button>
-							<button class="track-item" type="button">
-								<span class="track-number">04</span>
+							<button class="track-item" type="button" aria-pressed="false" aria-label="Electric Dreams, Lowkey Motion, 5 минут 1 секунда">
+								<span class="track-number" aria-hidden="true">04</span>
 								<span class="track-item__text"><strong>Electric Dreams</strong><small>Lowkey Motion</small></span>
 								<span class="track-duration">5:01</span>
 							</button>
 						</div>
 					</section>
 
-					<!-- Подсказка -->
-					<section class="tip-card" id="about">
-						<span class="tip-card__icon">✦</span>
+					<!-- Подсказка (это не секция с заголовком, а боковая заметка) -->
+					<aside class="tip-card" id="about" aria-label="Подсказка">
+						<span class="tip-card__icon" aria-hidden="true">✦</span>
 						<div>
 							<strong>Твоя музыка — твои правила</strong>
 							<p>Создай настроение одним нажатием.</p>
 						</div>
-					</section>
+					</aside>
 
 				</aside>
 			</div>
 
 			<!-- Популярные треки -->
-			<section class="popular-section">
+			<section class="popular-section" aria-labelledby="popular-title">
 				<div class="section-heading">
-					<h2>Популярные треки</h2>
-					<a href="#" class="text-link">Смотреть все <span>→</span></a>
+					<h2 id="popular-title">Популярные треки</h2>
+					<a href="#" class="text-link">Смотреть все <span aria-hidden="true">→</span></a>
 				</div>
 
 				<div class="popular-grid">
 
 					<article class="popular-card">
 						<div class="popular-cover">
-							<img src="images/1_trend.jpg" alt="На высоте">
-							<button class="play-overlay" type="button" aria-label="Играть">▶</button>
+							<img src="images/1_trend.jpg" alt="Обложка трека «На высоте»">
+							<button class="play-overlay" type="button" aria-label="Воспроизвести «На высоте»">▶</button>
 						</div>
 						<div class="popular-info">
 							<h3>На высоте</h3>
 							<p>Лёша Свик</p>
-							<div class="card-progress">
+							<div class="card-progress" aria-hidden="true">
 								<div class="card-progress-fill card-progress-fill--30"></div>
 							</div>
 							<span class="card-time">3:28</span>
@@ -171,13 +174,13 @@
 
 					<article class="popular-card">
 						<div class="popular-cover">
-							<img src="images/2_trend.jpg" alt="Город и мы">
-							<button class="play-overlay" type="button" aria-label="Играть">▶</button>
+							<img src="images/2_trend.jpg" alt="Обложка трека «Город и мы»">
+							<button class="play-overlay" type="button" aria-label="Воспроизвести «Город и мы»">▶</button>
 						</div>
 						<div class="popular-info">
 							<h3>Город и мы</h3>
 							<p>Zivert</p>
-							<div class="card-progress">
+							<div class="card-progress" aria-hidden="true">
 								<div class="card-progress-fill card-progress-fill--60"></div>
 							</div>
 							<span class="card-time">4:12</span>
@@ -186,13 +189,13 @@
 
 					<article class="popular-card">
 						<div class="popular-cover">
-							<img src="images/3_trend.jpg" alt="Бесконечность">
-							<button class="play-overlay" type="button" aria-label="Играть">▶</button>
+							<img src="images/3_trend.jpg" alt="Обложка трека «Бесконечность»">
+							<button class="play-overlay" type="button" aria-label="Воспроизвести «Бесконечность»">▶</button>
 						</div>
 						<div class="popular-info">
 							<h3>Бесконечность</h3>
 							<p>Dabro</p>
-							<div class="card-progress">
+							<div class="card-progress" aria-hidden="true">
 								<div class="card-progress-fill card-progress-fill--45"></div>
 							</div>
 							<span class="card-time">3:56</span>
@@ -201,13 +204,13 @@
 
 					<article class="popular-card">
 						<div class="popular-cover">
-							<img src="images/4_trend.jpg" alt="Тише">
-							<button class="play-overlay" type="button" aria-label="Играть">▶</button>
+							<img src="images/4_trend.jpg" alt="Обложка трека «Тише»">
+							<button class="play-overlay" type="button" aria-label="Воспроизвести «Тише»">▶</button>
 						</div>
 						<div class="popular-info">
 							<h3>Тише</h3>
 							<p>JONY</p>
-							<div class="card-progress">
+							<div class="card-progress" aria-hidden="true">
 								<div class="card-progress-fill card-progress-fill--20"></div>
 							</div>
 							<span class="card-time">3:40</span>
@@ -223,7 +226,7 @@
 		<footer class="footer">
 			<span>© 2026 AMP MUSIC</span>
 			<span>Учебный проект · Практическая работа № 6 · Вариант 3</span>
-			<a href="#player">Наверх ↑</a>
+			<a href="#player">Наверх <span aria-hidden="true">↑</span></a>
 		</footer>
 
 	</div>

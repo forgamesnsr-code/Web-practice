@@ -1,12 +1,13 @@
 /* FitWay: ручное переключение Desktop/Mobile и автоматический режим. */
+
 const viewButtons = document.querySelectorAll(".view-button");
 const startButton = document.querySelector("#start-button");
 
 let currentView = "auto";
 
+// Обновляет data-атрибут body для наглядного определения текущего режима.
+// Реальную перестройку делает CSS через @media и классы is-mobile / is-desktop.
 function updateAutoView() {
-    // CSS media query отвечает за реальную перестройку макета.
-    // Атрибут нужен для наглядного определения текущего автоматического режима.
     if (currentView === "auto") {
         document.body.dataset.autoView = window.innerWidth <= 768 ? "mobile" : "desktop";
     }
@@ -42,16 +43,25 @@ viewButtons.forEach(function (button) {
 });
 
 // В режиме Auto CSS автоматически перестраивает страницу на границе 768 px.
-// Обработчик обновляет информацию о текущем режиме при изменении окна.
 window.addEventListener("resize", updateAutoView);
 
+// Кнопка «Начать тренировку» — демонстрация изменения состояния.
+// Через 4 секунды возвращаем исходное состояние, чтобы можно было нажать ещё раз.
 if (startButton) {
     startButton.addEventListener("click", function () {
-        startButton.textContent = "Тренировка началась! ✓";
+        const originalHTML = startButton.innerHTML;
+
+        startButton.textContent = "Тренировка началась!";
         startButton.setAttribute("aria-pressed", "true");
         startButton.disabled = true;
+
+        setTimeout(function () {
+            startButton.innerHTML = originalHTML;
+            startButton.setAttribute("aria-pressed", "false");
+            startButton.disabled = false;
+        }, 4000);
     });
 }
 
-// Начальное состояние страницы.
+// Начальное состояние.
 setView("auto");
